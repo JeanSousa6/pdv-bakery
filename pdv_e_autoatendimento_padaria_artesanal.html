@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padaria Artesanal - PDV & Autoatendimento</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wood: {
+              50: '#FDFBF7',
+              100: '#F7F3E9',
+              200: '#EAE1D0',
+              300: '#D3C1A5',
+              600: '#8A5A36',
+              700: '#6E4323',
+              800: '#4A2B14',
+              900: '#2C180B',
+            },
+            olive: {
+              600: '#556B2F',
+              700: '#435524',
+            },
+            warmbg: '#FAF7F2'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilo metrô nos detalhes superiores */
+    .subway-tile-bg {
+      background-color: #ffffff;
+      background-image: linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+      background-size: 32px 16px, 32px 16px;
+      background-position: -1px -1px, -1px -1px;
+    }
+    
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d3c1a5;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8a5a36;
+    }
+
+    /* Animação suave para modals */
+    .fade-in {
+      animation: fadeIn 0.2s ease-in-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-warmbg text-wood-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Cabeçalho Principal -->
+  <header class="subway-tile-bg border-b-2 border-wood-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo da Padaria -->
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 rounded-full bg-wood-800 text-wood-100 flex items-center justify-center text-xl shadow-md border-2 border-wood-600">
+          <i class="fa-solid font-bold fa-wheat-awn"></i>
+        </div>
+        <div>
+          <h1 class="font-serif text-2xl font-bold text-wood-900 tracking-tight leading-none">Fermento & Raiz</h1>
+          <p class="text-xs text-wood-600 font-medium tracking-wide">PADARIA ARTESANAL & CAFÉ</p>
+        </div>
+      </div>
+
+      <!-- Alternador de Visão (Cliente / Balcão KDS) -->
+      <div class="flex items-center bg-wood-100 p-1 rounded-xl border border-wood-300">
+        <button id="btn-view-kiosk" onclick="switchView('kiosk')" class="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-wood-800 text-white shadow-sm">
+          <i class="fa-solid fa-store"></i>
+          <span>Autoatendimento / PDV</span>
+        </button>
+        <button id="btn-view-kds" onclick="switchView('kds')" class="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-wood-700 hover:text-wood-900">
+          <i class="fa-solid fa-utensils"></i>
+          <span>Painel KDS (Cozinha)</span>
+          <span id="kds-badge" class="ml-1 px-2 py-0.5 text-xs bg-amber-600 text-white rounded-full hidden">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MODALIDADE AUTOATENDIMENTO / CLIENTE (POS) -->
+  <!-- ========================================== -->
+  <main id="view-kiosk" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Coluna Esquerda: Catálogo e Produtos (8 colunas) -->
+    <section class="lg:col-span-8 flex flex-col space-y-6">
+      
+      <!-- Banner de Boas-vindas -->
+      <div class="bg-gradient-to-r from-wood-800 to-wood-700 rounded-2xl p-6 text-white shadow-md relative overflow-hidden flex flex-col sm:flex-row items-center justify-between">
+        <div class="z-10 space-y-2 max-w-md">
+          <span class="inline-block px-3 py-1 bg-wood-600/60 text-xs font-semibold rounded-full tracking-wider uppercase border border-wood-300/30">Lote Fresco de Hoje</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Pães de Fermentação Natural Recém Saídos do Forno</h2>
+          <p class="text-wood-200 text-sm">Produzidos diariamente com farinha orgânica e 36h de fermentação.</p>
+        </div>
+        <div class="mt-4 sm:mt-0 z-10">
+          <i class="fa-solid fa-bread-slice text-6xl text-wood-300 opacity-80"></i>
+        </div>
+        <!-- Elemento Decorativo Background -->
+        <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-wood-600/20 rounded-full blur-2xl"></div>
+      </div>
+
+      <!-- Barra de Busca e Filtros -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-between items-center">
+        <!-- Campo de Busca -->
+        <div class="relative w-full sm:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-wood-600"></i>
+          <input type="text" id="search-input" oninput="filterProducts()" placeholder="Buscar pão, croissant, café..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-wood-300 bg-white text-wood-900 placeholder-wood-600 focus:outline-none focus:ring-2 focus:ring-wood-700 shadow-sm text-sm">
+        </div>
+
+        <!-- Categorias (Scroll Horizontal) -->
+        <div class="flex items-center space-x-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0" id="category-bar">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Grid de Produtos -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Produtos Injetados pelo JS -->
+      </div>
+
+    </section>
+
+    <!-- Coluna Direita: Comanda / Carrinho (4 colunas) -->
+    <section class="lg:col-span-4 bg-white rounded-2xl border-2 border-wood-200 p-5 shadow-lg flex flex-col justify-between h-[calc(100vh-8rem)] sticky top-24">
+      
+      <div>
+        <!-- Cabeçalho da Comanda -->
+        <div class="flex items-center justify-between border-b border-wood-200 pb-4 mb-4">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-receipt text-wood-700 text-xl"></i>
+            <h3 class="font-serif font-bold text-lg text-wood-900">Sua Comanda</h3>
+          </div>
+          <span id="cart-count-badge" class="px-2.5 py-1 text-xs font-bold bg-wood-100 text-wood-800 rounded-full border border-wood-300">0 itens</span>
+        </div>
+
+        <!-- Tipo de Consumo -->
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-wood-700 uppercase tracking-wider mb-2">Tipo de Pedido</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setOrderType('local')" id="type-local" class="order-type-btn px-2 py-2 text-xs font-semibold rounded-lg border flex flex-col items-center justify-center space-y-1 border-wood-800 bg-wood-800 text-white">
+              <i class="fa-solid fa-utensils"></i>
+              <span>No Local</span>
+            </button>
+            <button onclick="setOrderType('takeout')" id="type-takeout" class="order-type-btn px-2 py-2 text-xs font-semibold rounded-lg border border-wood-300 bg-white text-wood-700 flex flex-col items-center justify-center space-y-1 hover:bg-wood-50">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Retirada</span>
+            </button>
+            <button onclick="setOrderType('delivery')" id="type-delivery" class="order-type-btn px-2 py-2 text-xs font-semibold rounded-lg border border-wood-300 bg-white text-wood-700 flex flex-col items-center justify-center space-y-1 hover:bg-wood-50">
+              <i class="fa-solid fa-motorcycle"></i>
+              <span>Entrega</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Itens no Carrinho -->
+        <div id="cart-items" class="space-y-3 overflow-y-auto max-h-[280px] pr-1">
+          <!-- Renderizado via JS -->
+          <div class="text-center py-12 text-wood-600">
+            <i class="fa-solid fa-basket-shopping text-4xl mb-2 opacity-50"></i>
+            <p class="text-sm">Sua comanda está vazia.<br>Selecione os produtos ao lado.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé do Carrinho com Valores e Checkout -->
+      <div class="border-t border-wood-200 pt-4 mt-4 space-y-3">
+        <div class="space-y-1 text-sm">
+          <div class="flex justify-between text-wood-600">
+            <span>Subtotal</span>
+            <span id="subtotal-val">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-wood-600">
+            <span>Taxa de Serviço / Embalagem</span>
+            <span id="tax-val">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between font-serif font-bold text-lg text-wood-900 pt-2 border-t border-dashed border-wood-200">
+            <span>Total</span>
+            <span id="total-val" class="text-wood-800">R$ 0,00</span>
+          </div>
+        </div>
+
+        <button id="btn-checkout" onclick="openCheckoutModal()" disabled class="w-full py-3.5 px-4 bg-wood-800 hover:bg-wood-900 disabled:bg-wood-300 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-md transition duration-200 flex items-center justify-center space-x-2">
+          <span>Avançar para Pagamento</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODALIDADE PAINEL DO BALCÃO / KDS          -->
+  <!-- ========================================== -->
+  <main id="view-kds" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 hidden">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="font-serif text-2xl font-bold text-wood-900">Monitor de Pedidos - Balcão & Cozinha</h2>
+        <p class="text-sm text-wood-600">Gestão e preparação dos pães e bebidas em tempo real.</p>
+      </div>
+      <div class="flex space-x-2">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-500 mr-2 animate-pulse"></span> Em Espera / Preparo
+        </span>
+      </div>
+    </div>
+
+    <!-- Colunas de Status -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Recebidos / Pendentes -->
+      <div class="bg-wood-100/60 rounded-2xl p-4 border border-wood-300 flex flex-col h-[calc(100vh-14rem)]">
+        <div class="flex items-center justify-between pb-3 border-b border-wood-300 mb-3">
+          <h3 class="font-bold text-wood-800 flex items-center gap-2">
+            <i class="fa-solid fa-clock text-amber-600"></i> Pendentes
+          </h3>
+          <span id="count-pending" class="px-2 py-0.5 text-xs bg-white rounded-full font-bold border border-wood-300">0</span>
+        </div>
+        <div id="kds-pending" class="space-y-4 overflow-y-auto flex-1 pr-1">
+          <!-- Pedidos pendentes aqui -->
+        </div>
+      </div>
+
+      <!-- Em Preparo -->
+      <div class="bg-wood-100/60 rounded-2xl p-4 border border-wood-300 flex flex-col h-[calc(100vh-14rem)]">
+        <div class="flex items-center justify-between pb-3 border-b border-wood-300 mb-3">
+          <h3 class="font-bold text-wood-800 flex items-center gap-2">
+            <i class="fa-solid fa-fire text-orange-600"></i> Em Preparo / Forno
+          </h3>
+          <span id="count-preparing" class="px-2 py-0.5 text-xs bg-white rounded-full font-bold border border-wood-300">0</span>
+        </div>
+        <div id="kds-preparing" class="space-y-4 overflow-y-auto flex-1 pr-1">
+          <!-- Pedidos em preparo aqui -->
+        </div>
+      </div>
+
+      <!-- Pronto para Retirada -->
+      <div class="bg-wood-100/60 rounded-2xl p-4 border border-wood-300 flex flex-col h-[calc(100vh-14rem)]">
+        <div class="flex items-center justify-between pb-3 border-b border-wood-300 mb-3">
+          <h3 class="font-bold text-wood-800 flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-olive-600"></i> Pronto / Concluído
+          </h3>
+          <span id="count-ready" class="px-2 py-0.5 text-xs bg-white rounded-full font-bold border border-wood-300">0</span>
+        </div>
+        <div id="kds-ready" class="space-y-4 overflow-y-auto flex-1 pr-1">
+          <!-- Pedidos prontos aqui -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL DE CHECKOUT & PAGAMENTO             -->
+  <!-- ========================================== -->
+  <div id="modal-checkout" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-2 border-wood-300 fade-in relative max-h-[90vh] overflow-y-auto">
+      
+      <button onclick="closeCheckoutModal()" class="absolute right-4 top-4 text-wood-600 hover:text-wood-900 p-2">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+
+      <h3 class="font-serif text-2xl font-bold text-wood-900 mb-1">Finalizar Pedido</h3>
+      <p class="text-xs text-wood-600 mb-6">Insira os dados do cliente e selecione a forma de pagamento.</p>
+
+      <form id="checkout-form" onsubmit="processOrder(event)" class="space-y-5">
+        
+        <!-- Identificação do Cliente -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-wood-800 uppercase mb-1">Nome do Cliente *</label>
+            <input type="text" id="cust-name" required placeholder="Ex: João Silva" class="w-full px-3 py-2 rounded-lg border border-wood-300 text-sm focus:ring-2 focus:ring-wood-700 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-wood-800 uppercase mb-1">Mesa / Comanda</label>
+            <input type="text" id="cust-table" placeholder="Ex: Mesa 04" class="w-full px-3 py-2 rounded-lg border border-wood-300 text-sm focus:ring-2 focus:ring-wood-700 outline-none">
+          </div>
+        </div>
+
+        <!-- Formas de Pagamento -->
+        <div>
+          <label class="block text-xs font-semibold text-wood-800 uppercase mb-2">Forma de Pagamento</label>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="payment-method" value="pix" checked class="peer sr-only" onchange="togglePaymentDetails('pix')">
+              <div class="p-3 border-2 border-wood-200 rounded-xl peer-checked:border-wood-800 peer-checked:bg-wood-50 text-center transition">
+                <i class="fa-brands fa-pix text-xl text-emerald-600 mb-1 block"></i>
+                <span class="text-xs font-bold text-wood-800">Pix</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="payment-method" value="card" class="peer sr-only" onchange="togglePaymentDetails('card')">
+              <div class="p-3 border-2 border-wood-200 rounded-xl peer-checked:border-wood-800 peer-checked:bg-wood-50 text-center transition">
+                <i class="fa-solid fa-credit-card text-xl text-wood-700 mb-1 block"></i>
+                <span class="text-xs font-bold text-wood-800">Cartão</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="payment-method" value="cash" class="peer sr-only" onchange="togglePaymentDetails('cash')">
+              <div class="p-3 border-2 border-wood-200 rounded-xl peer-checked:border-wood-800 peer-checked:bg-wood-50 text-center transition">
+                <i class="fa-solid fa-money-bill-wave text-xl text-green-700 mb-1 block"></i>
+                <span class="text-xs font-bold text-wood-800">Dinheiro</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Área Dinâmica de Pagamento (ex: QR Code Pix) -->
+        <div id="pay-detail-pix" class="bg-wood-50 p-4 rounded-xl border border-wood-200 text-center space-y-2">
+          <p class="text-xs text-wood-700 font-medium">Escaneie o QR Code abaixo no seu aplicativo bancário:</p>
+          <div class="bg-white p-3 inline-block rounded-lg shadow-sm border border-wood-300">
+            <!-- QR Code Simulado via API pública SVG -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=PadariaArtesanalPixSimulado" alt="QR Code Pix" class="mx-auto w-32 h-32">
+          </div>
+          <p class="text-[11px] text-wood-600">Chave Pix: padaria@fermentoeraiz.com.br</p>
+        </div>
+
+        <div id="pay-detail-card" class="bg-wood-50 p-4 rounded-xl border border-wood-200 text-center hidden">
+          <p class="text-xs text-wood-700">O leitor de cartão de débito/crédito será ativado ao confirmar.</p>
+        </div>
+
+        <div id="pay-detail-cash" class="bg-wood-50 p-4 rounded-xl border border-wood-200 hidden">
+          <label class="block text-xs font-semibold text-wood-800 uppercase mb-1">Troco para quanto?</label>
+          <input type="text" placeholder="Ex: R$ 50,00 (deixe em branco se não precisar)" class="w-full px-3 py-2 rounded-lg border border-wood-300 text-sm outline-none">
+        </div>
+
+        <!-- Resumo Final -->
+        <div class="border-t border-wood-200 pt-3 flex justify-between items-center text-sm">
+          <span class="font-semibold text-wood-700">Valor Total do Pedido:</span>
+          <span id="modal-total-val" class="font-serif font-bold text-xl text-wood-900">R$ 0,00</span>
+        </div>
+
+        <button type="submit" class="w-full py-3 px-4 bg-wood-800 hover:bg-wood-900 text-white font-bold rounded-xl shadow-lg transition">
+          Confirmar e Enviar Pedido
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL DE CONFIRMAÇÃO DO PEDIDO (COMANDA)   -->
+  <!-- ========================================== -->
+  <div id="modal-receipt" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-2 border-wood-300 fade-in text-center relative">
+      
+      <!-- Ícone Sucesso -->
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-emerald-300 text-2xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <h3 class="font-serif text-2xl font-bold text-wood-900 mb-1">Pedido Confirmado!</h3>
+      <p class="text-xs text-wood-600 mb-4">Seu pedido foi enviado direto para a nossa produção.</p>
+
+      <!-- Cartão com a "Comanda Estilo Impresso" -->
+      <div class="bg-wood-50 border-2 border-dashed border-wood-300 rounded-xl p-4 text-left font-mono text-xs text-wood-800 space-y-2 mb-6">
+        <div class="text-center font-bold font-serif text-sm border-b border-wood-300 pb-2">
+          FERMENTO & RAIZ - PADARIA
+        </div>
+        <div class="flex justify-between font-bold text-sm text-wood-900 pt-1">
+          <span>PEDIDO Nº:</span>
+          <span id="receipt-order-id">#0000</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Cliente:</span>
+          <span id="receipt-cust-name" class="font-bold">--</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Local/Tipo:</span>
+          <span id="receipt-order-type" class="font-bold">--</span>
+        </div>
+        <div class="border-t border-wood-200 pt-2 space-y-1" id="receipt-items-list">
+          <!-- Itens do Recibo -->
+        </div>
+        <div class="border-t border-wood-300 pt-2 flex justify-between font-bold text-sm">
+          <span>TOTAL:</span>
+          <span id="receipt-total">R$ 0,00</span>
+        </div>
+        <div class="text-center pt-2 text-[10px] text-wood-600">
+          Tempo estim. preparo: <strong id="receipt-prep-time">20 min</strong>
+        </div>
+      </div>
+
+      <button onclick="closeReceiptModal()" class="w-full py-3 bg-wood-800 hover:bg-wood-900 text-white font-bold rounded-xl shadow-md transition">
+        Realizar Novo Pedido
+      </button>
+
+    </div>
+  </div>
+
+  <!-- SCRIPT DA APLICAÇÃO -->
+  <script>
+    // --- DADOS DA APLICAÇÃO (CATÁLOGO DE PRODUTOS) ---
+    const categories = [
+      { id: 'all', name: 'Todos', icon: 'fa-border-all' },
+      { id: 'paes', name: 'Pães Artesanais', icon: 'fa-bread-slice' },
+      { id: 'viennoisserie', name: 'Viennoisserie', icon: 'fa-croissant' },
+      { id: 'cafes', name: 'Bebidas & Cafés', icon: 'fa-mug-hot' },
+      { id: 'locais', name: 'Empório Local', icon: 'fa-jar' },
+    ];
+
+    const products = [
+      {
+        id: 1,
+        name: 'Sourdough Tradicional',
+        category: 'paes',
+        price: 26.00,
+        desc: 'Massa azeda com 36h de fermentação, casca crocante e miolo alveolado.',
+        tags: ['Fermentação Natural', 'Integral'],
+        icon: 'fa-bread-slice',
+        badge: 'Mais Vendido'
+      },
+      {
+        id: 2,
+        name: 'Baguete de Trigo Francês',
+        category: 'paes',
+        price: 14.50,
+        desc: 'Clássica baguete francesa com farinha T65 importada.',
+        tags: ['Fermentação Natural'],
+        icon: 'fa-bread-slice'
+      },
+      {
+        id: 3,
+        name: 'Focaccia de Alecrim e Pimentas',
+        category: 'paes',
+        price: 22.00,
+        desc: 'Rica em azeite de oliva extra virgem, sal marinho e alecrim fresco.',
+        tags: ['Artesanal'],
+        icon: 'fa-cheese'
+      },
+      {
+        id: 4,
+        name: 'Ciabatta Rústica',
+        category: 'paes',
+        price: 12.00,
+        desc: 'Miolo leve e aerado, ideal para sanduíches gourmet.',
+        tags: ['Fermentação Natural'],
+        icon: 'fa-bread-slice'
+      },
+      {
+        id: 5,
+        name: 'Croissant Folhado Clássico',
+        category: 'viennoisserie',
+        price: 16.00,
+        desc: '100% manteiga francesa, camadas crocantes e interior macio.',
+        tags: ['Manteiga Francesa'],
+        icon: 'fa-wheat-awn'
+      },
+      {
+        id: 6,
+        name: 'Pain au Chocolat',
+        category: 'viennoisserie',
+        price: 18.00,
+        desc: 'Massa folhada recheada com duas barras de chocolate amargo 70%.',
+        tags: ['Chocolate 70%'],
+        icon: 'fa-cookie'
+      },
+      {
+        id: 7,
+        name: 'Espresso Duplo Especial',
+        category: 'cafes',
+        price: 9.50,
+        desc: 'Grãos selecionados 100% Arábica, torra média com notas de caramelo.',
+        tags: ['Grãos Especiais'],
+        icon: 'fa-mug-hot'
+      },
+      {
+        id: 8,
+        name: 'Cappuccino Artesanal',
+        category: 'cafes',
+        price: 14.00,
+        desc: 'Espresso, leite vaporizado aveludado e polvilhado com cacau.',
+        tags: ['Leite Orgânico'],
+        icon: 'fa-mug-saucer'
+      },
+      {
+        id: 9,
+        name: 'Geleia de Frutas Vermelhas 250g',
+        category: 'locais',
+        price: 28.00,
+        desc: 'Produzida por produtores locais sem conservantes ou corantes.',
+        tags: ['Local', 'Sem Glúten'],
+        icon: 'fa-jar'
+      },
+      {
+        id: 10,
+        name: 'Mel Silvestre Artesanal 300g',
+        category: 'locais',
+        price: 32.00,
+        desc: 'Mel puro de floradas silvestres da serra.',
+        tags: ['100% Puro'],
+        icon: 'fa-jar'
+      }
+    ];
+
+    // --- ESTADO GLOBAL DA APLICAÇÃO ---
+    let currentCategory = 'all';
+    let cart = [];
+    let orderType = 'local'; // 'local', 'takeout', 'delivery'
+    let ordersList = [
+      {
+        id: '#1001',
+        customer: 'Mariana Souza',
+        table: 'Mesa 02',
+        type: 'No Local',
+        items: [{ name: 'Sourdough Tradicional', qty: 1 }, { name: 'Cappuccino Artesanal', qty: 2 }],
+        total: 54.00,
+        status: 'pending', // 'pending', 'preparing', 'ready'
+        time: '10 min atrás'
+      },
+      {
+        id: '#1002',
+        customer: 'Carlos Edu',
+        table: 'Balcão',
+        type: 'Retirada',
+        items: [{ name: 'Pain au Chocolat', qty: 2 }],
+        total: 36.00,
+        status: 'preparing',
+        time: '5 min atrás'
+      }
+    ];
+
+    // --- INICIALIZAÇÃO DA PÁGINA ---
+    window.onload = function() {
+      renderCategoryBar();
+      renderProducts();
+      renderCart();
+      renderKDS();
+    };
+
+    // --- ALTERNAR NAVEGAÇÃO CLIENTE / BALCÃO (KDS) ---
+    function switchView(view) {
+      const kiosk = document.getElementById('view-kiosk');
+      const kds = document.getElementById('view-kds');
+      const btnKiosk = document.getElementById('btn-view-kiosk');
+      const btnKds = document.getElementById('btn-view-kds');
+
+      if (view === 'kiosk') {
+        kiosk.classList.remove('hidden');
+        kds.classList.add('hidden');
+        btnKiosk.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-wood-800 text-white shadow-sm";
+        btnKds.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-wood-700 hover:text-wood-900";
+      } else {
+        kiosk.classList.add('hidden');
+        kds.classList.remove('hidden');
+        btnKds.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-wood-800 text-white shadow-sm";
+        btnKiosk.className = "flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-wood-700 hover:text-wood-900";
+        renderKDS();
+      }
+    }
+
+    // --- RENDERIZAR BARRA DE CATEGORIAS ---
+    function renderCategoryBar() {
+      const container = document.getElementById('category-bar');
+      container.innerHTML = categories.map(cat => `
+        <button onclick="selectCategory('${cat.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 flex items-center space-x-2 border ${
+          currentCategory === cat.id
+            ? 'bg-wood-800 text-white border-wood-800 shadow-sm'
+            : 'bg-white text-wood-700 border-wood-300 hover:bg-wood-50'
+        }">
+          <i class="fa-solid ${cat.icon}"></i>
+          <span>${cat.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      renderCategoryBar();
+      filterProducts();
+    }
+
+    // --- RENDERIZAR CATÁLOGO DE PRODUTOS ---
+    function renderProducts(items = products) {
+      const grid = document.getElementById('products-grid');
+      
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 text-wood-600">
+            <i class="fa-solid fa-magnifying-glass text-3xl mb-2 opacity-50"></i>
+            <p>Nenhum produto encontrado com essa busca.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => `
+        <div class="bg-white rounded-2xl border border-wood-200 p-4 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between relative group">
+          
+          ${p.badge ? `<span class="absolute top-3 right-3 bg-wood-100 text-wood-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-wood-300">${p.badge}</span>` : ''}
+
+          <div>
+            <!-- Ícone do Produto -->
+            <div class="w-12 h-12 rounded-xl bg-wood-50 text-wood-800 flex items-center justify-center text-xl mb-3 border border-wood-200 group-hover:bg-wood-800 group-hover:text-white transition duration-200">
+              <i class="fa-solid ${p.icon}"></i>
+            </div>
+
+            <!-- Título e Descrição -->
+            <h4 class="font-serif font-bold text-base text-wood-900 mb-1">${p.name}</h4>
+            <p class="text-xs text-wood-600 mb-3 line-clamp-2">${p.desc}</p>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-1 mb-4">
+              ${p.tags.map(tag => `<span class="text-[10px] bg-wood-100 text-wood-700 px-2 py-0.5 rounded-md font-medium">${tag}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- Preço e Botão Adicionar -->
+          <div class="flex items-center justify-between border-t border-wood-100 pt-3 mt-1">
+            <span class="font-serif font-bold text-lg text-wood-900">R$ ${p.price.toFixed(2).replace('.', ',')}</span>
+            <button onclick="addToCart(${p.id})" class="px-3 py-2 bg-wood-100 hover:bg-wood-800 text-wood-800 hover:text-white rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1 border border-wood-300">
+              <i class="fa-solid fa-plus"></i>
+              <span>Adicionar</span>
+            </button>
+          </div>
+
+        </div>
+      `).join('');
+    }
+
+    // --- FILTRO DE BUSCA E CATEGORIA ---
+    function filterProducts() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const filtered = products.filter(p => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchesQuery = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+      renderProducts(filtered);
+    }
+
+    // --- LÓGICA DO CARRINHO / COMANDA ---
+    function setOrderType(type) {
+      orderType = type;
+      document.querySelectorAll('.order-type-btn').forEach(btn => {
+        btn.className = "order-type-btn px-2 py-2 text-xs font-semibold rounded-lg border border-wood-300 bg-white text-wood-700 flex flex-col items-center justify-center space-y-1 hover:bg-wood-50";
+      });
+
+      const selectedBtn = document.getElementById(`type-${type}`);
+      selectedBtn.className = "order-type-btn px-2 py-2 text-xs font-semibold rounded-lg border flex flex-col items-center justify-center space-y-1 border-wood-800 bg-wood-800 text-white";
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      renderCart();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartContainer = document.getElementById('cart-items');
+      const badge = document.getElementById('cart-count-badge');
+      const btnCheckout = document.getElementById('btn-checkout');
+
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      badge.innerText = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `
+          <div class="text-center py-12 text-wood-600">
+            <i class="fa-solid fa-basket-shopping text-4xl mb-2 opacity-50"></i>
+            <p class="text-sm">Sua comanda está vazia.<br>Selecione os produtos ao lado.</p>
+          </div>
+        `;
+        btnCheckout.disabled = true;
+        updateTotals(0);
+        return;
+      }
+
+      btnCheckout.disabled = false;
+
+      cartContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between bg-wood-50/70 p-2.5 rounded-xl border border-wood-200 text-sm">
+          <div class="flex-1 pr-2">
+            <h5 class="font-bold text-wood-900 text-xs">${item.name}</h5>
+            <span class="text-xs text-wood-600">R$ ${item.price.toFixed(2).replace('.', ',')} unid.</span>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <div class="flex items-center bg-white rounded-lg border border-wood-300">
+              <button onclick="updateQty(${item.id}, -1)" class="px-2 py-0.5 text-wood-700 hover:bg-wood-100 rounded-l-lg font-bold text-xs">-</button>
+              <span class="px-2 font-bold text-xs text-wood-900">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="px-2 py-0.5 text-wood-700 hover:bg-wood-100 rounded-r-lg font-bold text-xs">+</button>
+            </div>
+            <span class="font-bold text-xs text-wood-900 w-16 text-right">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      updateTotals(subtotal);
+    }
+
+    function updateTotals(subtotal) {
+      const tax = subtotal > 0 ? (orderType === 'delivery' ? 5.00 : 0.00) : 0;
+      const total = subtotal + tax;
+
+      document.getElementById('subtotal-val').innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('tax-val').innerText = `R$ ${tax.toFixed(2).replace('.', ',')}`;
+      document.getElementById('total-val').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      document.getElementById('modal-total-val').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    // --- CHECKOUT & MODAL DE PAGAMENTO ---
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      document.getElementById('modal-checkout').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('modal-checkout').classList.add('hidden');
+    }
+
+    function togglePaymentDetails(method) {
+      document.getElementById('pay-detail-pix').classList.add('hidden');
+      document.getElementById('pay-detail-card').classList.add('hidden');
+      document.getElementById('pay-detail-cash').classList.add('hidden');
+
+      document.getElementById(`pay-detail-${method}`).classList.remove('hidden');
+    }
+
+    function processOrder(e) {
+      e.preventDefault();
+      
+      const custName = document.getElementById('cust-name').value;
+      const custTable = document.getElementById('cust-table').value || (orderType === 'local' ? 'Balcão' : 'Takeout');
+      
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const tax = orderType === 'delivery' ? 5.00 : 0.00;
+      const total = subtotal + tax;
+
+      const newOrderId = `#${Math.floor(1000 + Math.random() * 9000)}`;
+
+      // Adiciona pedido ao KDS
+      const newOrder = {
+        id: newOrderId,
+        customer: custName,
+        table: custTable,
+        type: orderType === 'local' ? 'No Local' : (orderType === 'takeout' ? 'Retirada' : 'Entrega'),
+        items: cart.map(i => ({ name: i.name, qty: i.qty })),
+        total: total,
+        status: 'pending',
+        time: 'Agora'
+      };
+
+      ordersList.unshift(newOrder);
+      
+      // Fecha checkout modal e limpa carrinho
+      closeCheckoutModal();
+      
+      // Exibe Recibo Final
+      showReceiptModal(newOrder);
+
+      cart = [];
+      renderCart();
+      document.getElementById('checkout-form').reset();
+    }
+
+    function showReceiptModal(order) {
+      document.getElementById('receipt-order-id').innerText = order.id;
+      document.getElementById('receipt-cust-name').innerText = order.customer;
+      document.getElementById('receipt-order-type').innerText = `${order.type} (${order.table})`;
+      document.getElementById('receipt-total').innerText = `R$ ${order.total.toFixed(2).replace('.', ',')}`;
+
+      const itemsList = document.getElementById('receipt-items-list');
+      itemsList.innerHTML = order.items.map(i => `
+        <div class="flex justify-between">
+          <span>${i.qty}x ${i.name}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-receipt').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('modal-receipt').classList.add('hidden');
+    }
+
+    // --- LÓGICA DO PAINEL KDS (COZINHA / BALCÃO) ---
+    function renderKDS() {
+      const pendingCont = document.getElementById('kds-pending');
+      const preparingCont = document.getElementById('kds-preparing');
+      const readyCont = document.getElementById('kds-ready');
+
+      const pendingOrders = ordersList.filter(o => o.status === 'pending');
+      const preparingOrders = ordersList.filter(o => o.status === 'preparing');
+      const readyOrders = ordersList.filter(o => o.status === 'ready');
+
+      document.getElementById('count-pending').innerText = pendingOrders.length;
+      document.getElementById('count-preparing').innerText = preparingOrders.length;
+      document.getElementById('count-ready').innerText = readyOrders.length;
+
+      // Badge no topo
+      const totalActive = pendingOrders.length + preparingOrders.length;
+      const kdsBadge = document.getElementById('kds-badge');
+      if (totalActive > 0) {
+        kdsBadge.innerText = totalActive;
+        kdsBadge.classList.remove('hidden');
+      } else {
+        kdsBadge.classList.add('hidden');
+      }
+
+      pendingCont.innerHTML = pendingOrders.map(o => createKDSCard(o)).join('');
+      preparingCont.innerHTML = preparingOrders.map(o => createKDSCard(o)).join('');
+      readyCont.innerHTML = readyOrders.map(o => createKDSCard(o)).join('');
+    }
+
+    function createKDSCard(order) {
+      let nextActionBtn = '';
+      if (order.status === 'pending') {
+        nextActionBtn = `
+          <button onclick="updateOrderStatus('${order.id}', 'preparing')" class="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition">
+            Iniciar Preparo <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        `;
+      } else if (order.status === 'preparing') {
+        nextActionBtn = `
+          <button onclick="updateOrderStatus('${order.id}', 'ready')" class="w-full py-2 bg-olive-600 hover:bg-olive-700 text-white rounded-lg text-xs font-bold transition">
+            Marcar como Pronto <i class="fa-solid fa-check ml-1"></i>
+          </button>
+        `;
+      } else {
+        nextActionBtn = `
+          <button onclick="updateOrderStatus('${order.id}', 'completed')" class="w-full py-2 bg-wood-200 text-wood-700 rounded-lg text-xs font-bold hover:bg-wood-300 transition">
+            Finalizar / Entregue
+          </button>
+        `;
+      }
+
+      return `
+        <div class="bg-white rounded-xl border border-wood-200 p-4 shadow-sm space-y-3">
+          <div class="flex justify-between items-start border-b border-wood-100 pb-2">
+            <div>
+              <span class="font-serif font-bold text-base text-wood-900">${order.id}</span>
+              <p class="text-xs font-bold text-wood-700">${order.customer} <span class="font-normal text-wood-500">(${order.table})</span></p>
+            </div>
+            <span class="text-[10px] bg-wood-100 text-wood-800 font-semibold px-2 py-0.5 rounded-full">${order.type}</span>
+          </div>
+
+          <div class="space-y-1">
+            ${order.items.map(i => `
+              <div class="text-xs text-wood-800 flex justify-between">
+                <span><strong>${i.qty}x</strong> ${i.name}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="pt-2 border-t border-wood-100 flex justify-between items-center">
+            <span class="text-[11px] text-wood-500"><i class="fa-regular fa-clock"></i> ${order.time}</span>
+            <span class="font-bold text-xs text-wood-900">R$ ${order.total.toFixed(2).replace('.', ',')}</span>
+          </div>
+
+          ${nextActionBtn}
+        </div>
+      `;
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = ordersList.find(o => o.id === orderId);
+      if (!order) return;
+
+      if (newStatus === 'completed') {
+        ordersList = ordersList.filter(o => o.id !== orderId);
+      } else {
+        order.status = newStatus;
+      }
+
+      renderKDS();
+    }
+  </script>
+</body>
+</html>
