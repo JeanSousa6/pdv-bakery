@@ -1,15 +1,17 @@
 package io.github.js.point_of_sale.domain.category.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.github.js.point_of_sale.domain.product.model.Product;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 @Entity
 @Table(name = "tb_category")
-public class CategoryEntity
+public class Category
 {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -20,16 +22,11 @@ public class CategoryEntity
 
 
     @OneToMany(mappedBy = "category" , cascade = CascadeType.ALL)
-    private List<Product> products;
+    private List<Product> products = new ArrayList<>();
 
-    public CategoryEntity(){
+    public Category(){
 
     }
-
-    public CategoryEntity(String name) {
-        this.name = name;
-    }
-
 
     public UUID getId() {
         return id;
@@ -47,6 +44,11 @@ public class CategoryEntity
         this.name = name;
     }
 
+    public void addProduct(Product product){
+        this.products.add(product);
+    }
+
+    @JsonIgnore
     public List<Product> getProducts() {
         return products;
     }
