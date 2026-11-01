@@ -1,6 +1,7 @@
 package io.github.js.point_of_sale.infra.handlers;
 
 
+import io.github.js.point_of_sale.common.exceptions.RegisterNotFoundException;
 import io.github.js.point_of_sale.common.exceptions.ValidationException;
 import io.github.js.point_of_sale.common.validation.InvalidData;
 import org.springframework.http.HttpStatus;
@@ -46,6 +47,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(body);
     }
 
+
+    @ExceptionHandler(RegisterNotFoundException.class)
+    public ResponseEntity<?> handleRegisterNotFound(RegisterNotFoundException e){
+      return ResponseEntity.status(HttpStatus.NOT_FOUND)
+              .body(Map.of(
+                      "timestamp" , LocalDateTime.now(),
+                      "status" , HttpStatus.NOT_FOUND.value(),
+                      "error" , e.getMessage()
+              ));
+    }
 
 
 }

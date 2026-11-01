@@ -2,6 +2,7 @@ package io.github.js.point_of_sale.domain.product;
 
 import io.github.js.point_of_sale.domain.product.dto.ProductDetail;
 import io.github.js.point_of_sale.domain.product.dto.ProductForm;
+import io.github.js.point_of_sale.domain.product.model.Product;
 import io.github.js.point_of_sale.domain.product.services.ProductRegister;
 import io.github.js.point_of_sale.domain.product.services.ProductGetService;
 import jakarta.validation.Valid;
@@ -34,7 +35,13 @@ public class ProductController {
        return ResponseEntity.status(HttpStatus.OK).body(detail);
     }
 
-    @GetMapping("test/{barcode}")
+    @GetMapping("/product/{name}")
+    public ResponseEntity<ProductDetail> getProductByName(@PathVariable String name){
+        ProductDetail detail = productGetService.ProductByName(name);
+        return ResponseEntity.status(HttpStatus.OK).body(detail);
+    }
+
+    @GetMapping("/productbarcode/{barcode}")
     public ResponseEntity<ProductDetail> getProductByBarcode(@PathVariable String barcode){
        ProductDetail detail = productGetService.ProductByBarcode(barcode);
        return ResponseEntity.status(HttpStatus.OK).body(detail);

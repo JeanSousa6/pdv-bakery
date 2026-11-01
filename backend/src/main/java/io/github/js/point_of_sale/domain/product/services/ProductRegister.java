@@ -1,6 +1,7 @@
 package io.github.js.point_of_sale.domain.product.services;
 
 import io.github.js.point_of_sale.common.exceptions.ValidationException;
+import io.github.js.point_of_sale.common.util.TitleCaseHelper;
 import io.github.js.point_of_sale.domain.category.CategoryService;
 import io.github.js.point_of_sale.domain.category.model.Category;
 import io.github.js.point_of_sale.domain.category.model.CategoryRepository;
@@ -59,7 +60,4 @@ public class ProductRegister {
           productRepository.save(product);
           return productMapper.toDetail(product);
       }
-
-
-
 }
