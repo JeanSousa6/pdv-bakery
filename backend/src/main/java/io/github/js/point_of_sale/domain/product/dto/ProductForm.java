@@ -22,7 +22,10 @@ public record ProductForm(
         @PositiveOrZero
         Integer stockQuantity,
         String barcode,
-        Category category) {
+        Category category,
+        Boolean status)
+
+        {
 
         public ProductForm {
                 if(name != null)

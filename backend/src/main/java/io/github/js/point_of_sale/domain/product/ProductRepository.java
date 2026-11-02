@@ -11,5 +11,7 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
     Optional<Product> findByName(String name);
     Optional<Product> findByBarcode(String barcode);
     boolean existsByBarcode(String barcode);
+    boolean existsByNameAndIdNot(String name, UUID id);
+    boolean existsByBarcodeAndIdNot(String barcode, UUID id);
 
 }
