@@ -1,0 +1,11 @@
+.cards { padding: 24px;
+          display: flex;
+          flex-direction: row;
+          gap: 30px;
+; }
+
+.cards .card{
+  flex: 1;
+  min-width: 250px;
+}
+
