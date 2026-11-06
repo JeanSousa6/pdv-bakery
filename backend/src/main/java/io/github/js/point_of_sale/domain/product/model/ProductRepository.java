@@ -1,6 +1,5 @@
-package io.github.js.point_of_sale.domain.product;
+package io.github.js.point_of_sale.domain.product.model;
 
-import io.github.js.point_of_sale.domain.product.model.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

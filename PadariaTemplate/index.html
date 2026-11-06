@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ponto de Venda · Forno &amp; Cia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><h1>Forno &amp; Cia</h1><p>Padaria artesanal</p></div>
+    <nav class="nav"><a href="index.html" class="active"><span>🧾</span>Ponto de Venda</a><a href="estoque.html" class=""><span>📦</span>Estoque</a></nav>
+    <div class="cashier"><strong>Caixa 01 · Aberto</strong><span>Operador: Maria</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><h2>Ponto de Venda</h2></header>
+    <div class="content">
+  <div class="pdv">
+    <section>
+      <input class="input" placeholder="Buscar produto ou código…">
+      <div class="chips"><button class="chip active">Todos</button><button class="chip">Pães</button><button class="chip">Doces</button><button class="chip">Salgados</button><button class="chip">Bebidas</button></div>
+      <div class="products">
+        <button class="product"><div class="thumb">🥖</div><p class="name">Pão Francês</p><div class="meta"><span class="price">R$ 16,90<small>/kg</small></span><span class="stock">12</span></div></button>
+        <button class="product"><div class="thumb">🧀</div><p class="name">Pão de Queijo</p><div class="meta"><span class="price">R$ 2,50<small>/un</small></span><span class="stock">80</span></div></button>
+        <button class="product"><div class="thumb">🥐</div><p class="name">Croissant</p><div class="meta"><span class="price">R$ 7,90<small>/un</small></span><span class="stock">14</span></div></button>
+        <button class="product"><div class="thumb">🍩</div><p class="name">Sonho</p><div class="meta"><span class="price">R$ 6,50<small>/un</small></span><span class="stock low">4</span></div></button>
+        <button class="product"><div class="thumb">🍰</div><p class="name">Bolo de Cenoura</p><div class="meta"><span class="price">R$ 32,00<small>/un</small></span><span class="stock">3</span></div></button>
+        <button class="product"><div class="thumb">🍗</div><p class="name">Coxinha</p><div class="meta"><span class="price">R$ 7,00<small>/un</small></span><span class="stock">25</span></div></button>
+        <button class="product"><div class="thumb">☕</div><p class="name">Café Expresso</p><div class="meta"><span class="price">R$ 5,00<small>/un</small></span><span class="stock">200</span></div></button>
+        <button class="product"><div class="thumb">🍊</div><p class="name">Suco de Laranja</p><div class="meta"><span class="price">R$ 8,00<small>/un</small></span><span class="stock low">6</span></div></button>
+        <button class="product"><div class="thumb">🍞</div><p class="name">Pão Integral</p><div class="meta"><span class="price">R$ 12,00<small>/un</small></span><span class="stock">9</span></div></button>
+        <button class="product"><div class="thumb">🍫</div><p class="name">Brigadeiro</p><div class="meta"><span class="price">R$ 3,00<small>/un</small></span><span class="stock">40</span></div></button>
+        <button class="product"><div class="thumb">🥟</div><p class="name">Esfiha</p><div class="meta"><span class="price">R$ 6,00<small>/un</small></span><span class="stock low">2</span></div></button>
+        <button class="product"><div class="thumb">🥛</div><p class="name">Cappuccino</p><div class="meta"><span class="price">R$ 9,00<small>/un</small></span><span class="stock">120</span></div></button>
+      </div>
+    </section>
+    <aside class="card order">
+      <div class="order-head"><h3>Pedido atual</h3><button class="link-muted">Limpar</button></div>
+      <div class="lines">
+        <div class="line"><span class="emoji">🥖</span><div class="info"><p>Pão Francês</p><small>R$ 16,90</small></div><div class="qty"><button>−</button><span>1</span><button>+</button></div></div>
+        <div class="line"><span class="emoji">🧀</span><div class="info"><p>Pão de Queijo</p><small>R$ 2,50</small></div><div class="qty"><button>−</button><span>4</span><button>+</button></div></div>
+        <div class="line"><span class="emoji">☕</span><div class="info"><p>Café Expresso</p><small>R$ 5,00</small></div><div class="qty"><button>−</button><span>2</span><button>+</button></div></div>
+      </div>
+      <div class="totals">
+        <div class="row"><span>Itens</span><span>7</span></div>
+        <div class="row total"><span>Total</span><span>R$ 36,90</span></div>
+      </div>
+      <div class="payments"><button class="active">Dinheiro</button><button>Cartão</button><button>Pix</button></div>
+      <button class="btn-primary btn-block">Finalizar venda</button>
+    </aside>
+  </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

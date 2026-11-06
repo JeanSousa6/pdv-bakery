@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de Estoque · Forno &amp; Cia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><h1>Forno &amp; Cia</h1><p>Padaria artesanal</p></div>
+    <nav class="nav"><a href="index.html" class=""><span>🧾</span>Ponto de Venda</a><a href="estoque.html" class="active"><span>📦</span>Estoque</a></nav>
+    <div class="cashier"><strong>Caixa 01 · Aberto</strong><span>Operador: Maria</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><h2>Controle de Estoque</h2><button class="btn-primary">+ Novo produto</button></header>
+    <div class="content">
+  <div class="stats">
+    <div class="card stat"><p>Produtos cadastrados</p><strong>12</strong></div>
+    <div class="card stat"><p>Valor em estoque</p><strong>R$ 3.178,40</strong></div>
+    <div class="card stat"><p>Abaixo do mínimo</p><strong class="alert">3</strong></div>
+  </div>
+  <div class="notice"><strong>Repor em breve:</strong> Sonho, Suco de Laranja, Esfiha</div>
+  <div class="card">
+    <div class="table-toolbar"><input class="input" placeholder="Filtrar produtos…"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Mínimo</th><th>Status</th><th class="right">Quantidade</th></tr></thead>
+        <tbody>
+          <tr><td class="name">🥖 Pão Francês</td><td class="muted">Pães</td><td>R$ 16,90/kg</td><td>5</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>12</span><button>+</button></div></td></tr>
+          <tr><td class="name">🧀 Pão de Queijo</td><td class="muted">Salgados</td><td>R$ 2,50/un</td><td>30</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>80</span><button>+</button></div></td></tr>
+          <tr><td class="name">🥐 Croissant</td><td class="muted">Pães</td><td>R$ 7,90/un</td><td>10</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>14</span><button>+</button></div></td></tr>
+          <tr><td class="name">🍩 Sonho</td><td class="muted">Doces</td><td>R$ 6,50/un</td><td>8</td><td><span class="badge low">Baixo</span></td><td><div class="qty"><button>−</button><span>4</span><button>+</button></div></td></tr>
+          <tr><td class="name">🍰 Bolo de Cenoura</td><td class="muted">Doces</td><td>R$ 32,00/un</td><td>2</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>3</span><button>+</button></div></td></tr>
+          <tr><td class="name">🍗 Coxinha</td><td class="muted">Salgados</td><td>R$ 7,00/un</td><td>15</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>25</span><button>+</button></div></td></tr>
+          <tr><td class="name">☕ Café Expresso</td><td class="muted">Bebidas</td><td>R$ 5,00/un</td><td>50</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>200</span><button>+</button></div></td></tr>
+          <tr><td class="name">🍊 Suco de Laranja</td><td class="muted">Bebidas</td><td>R$ 8,00/un</td><td>10</td><td><span class="badge low">Baixo</span></td><td><div class="qty"><button>−</button><span>6</span><button>+</button></div></td></tr>
+          <tr><td class="name">🍞 Pão Integral</td><td class="muted">Pães</td><td>R$ 12,00/un</td><td>6</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>9</span><button>+</button></div></td></tr>
+          <tr><td class="name">🍫 Brigadeiro</td><td class="muted">Doces</td><td>R$ 3,00/un</td><td>20</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>40</span><button>+</button></div></td></tr>
+          <tr><td class="name">🥟 Esfiha</td><td class="muted">Salgados</td><td>R$ 6,00/un</td><td>10</td><td><span class="badge low">Baixo</span></td><td><div class="qty"><button>−</button><span>2</span><button>+</button></div></td></tr>
+          <tr><td class="name">🥛 Cappuccino</td><td class="muted">Bebidas</td><td>R$ 9,00/un</td><td>40</td><td><span class="badge ok">OK</span></td><td><div class="qty"><button>−</button><span>120</span><button>+</button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

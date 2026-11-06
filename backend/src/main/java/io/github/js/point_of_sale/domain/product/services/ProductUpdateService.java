@@ -2,7 +2,7 @@ package io.github.js.point_of_sale.domain.product.services;
 
 import io.github.js.point_of_sale.common.exceptions.RegisterNotFoundException;
 import io.github.js.point_of_sale.common.exceptions.ValidationException;
-import io.github.js.point_of_sale.domain.product.ProductRepository;
+import io.github.js.point_of_sale.domain.product.model.ProductRepository;
 import io.github.js.point_of_sale.domain.product.ProductValidator;
 import io.github.js.point_of_sale.domain.product.dto.ProductForm;
 import io.github.js.point_of_sale.domain.product.mapper.ProductMapper;

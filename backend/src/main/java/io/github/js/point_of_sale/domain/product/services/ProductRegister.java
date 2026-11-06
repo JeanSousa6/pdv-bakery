@@ -1,11 +1,9 @@
 package io.github.js.point_of_sale.domain.product.services;
 
 import io.github.js.point_of_sale.common.exceptions.ValidationException;
-import io.github.js.point_of_sale.common.util.TitleCaseHelper;
-import io.github.js.point_of_sale.domain.category.CategoryService;
 import io.github.js.point_of_sale.domain.category.model.Category;
 import io.github.js.point_of_sale.domain.category.model.CategoryRepository;
-import io.github.js.point_of_sale.domain.product.ProductRepository;
+import io.github.js.point_of_sale.domain.product.model.ProductRepository;
 import io.github.js.point_of_sale.domain.product.ProductValidator;
 import io.github.js.point_of_sale.domain.product.dto.ProductDetail;
 import io.github.js.point_of_sale.domain.product.dto.ProductForm;

@@ -4,7 +4,7 @@ package io.github.js.point_of_sale.domain.product;
 import io.github.js.point_of_sale.common.validation.InvalidData;
 import io.github.js.point_of_sale.common.validation.ValidationResult;
 import io.github.js.point_of_sale.domain.product.dto.ProductForm;
-import io.github.js.point_of_sale.domain.product.model.Product;
+import io.github.js.point_of_sale.domain.product.model.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
