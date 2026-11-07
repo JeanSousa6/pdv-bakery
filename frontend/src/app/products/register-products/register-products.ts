@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 
 @Component({
   selector: "app-register-products",
@@ -6,7 +6,19 @@ import { Component } from "@angular/core";
   templateUrl: "./register-products.html",
   styleUrl: "./register-products.scss",
 })
+
+
+
 export class RegisterProducts {
 
+      modalForm = signal(false); 
+
+      showModal(){
+          this.modalForm.set(true); 
+      }
+
+      closeModal(){
+        this.modalForm.set(false); 
+      }
 
 }

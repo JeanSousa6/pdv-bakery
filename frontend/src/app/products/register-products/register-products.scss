@@ -1,11 +1,43 @@
+:root{
+  --muted-foreground: oklch(0.5 0.04 55);
+}
+
 .cards { padding: 24px;
           display: flex;
           flex-direction: row;
           gap: 30px;
-; }
+ }
 
 .cards .card{
   flex: 1;
   min-width: 250px;
 }
 
+.btn-primary { padding: 8px 16px; border-radius: 10px; background: var(--primary); color: var(--primary-foreground); font-weight: 600; font-size: .9rem; }
+
+.modal-background{
+  text-align: center;
+  position: relative;
+}
+
+
+.modal-background button{
+  position: absolute;
+   top: 12px;
+  right: 12px;
+  padding: 8px;            
+  border-radius: 8px;
+  line-height: 0; 
+
+}
+
+.modal-background p {
+  top: 10px;
+  font-size: 1.5rem;
+  position: relative;
+  color: var(--muted-foreground);
+}
+
+.modal-background img{
+  width: 16px;
+}

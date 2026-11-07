@@ -1,16 +1,42 @@
- <header class="topbar">
-      <h1>Cadastro de Produtos</h1>
-        <div class="user-area">
-            <span class="user-name">Olá, usuário</span>
-            <i class="fa-solid fa-user"></i>       
-        </div>
+<header class="topbar">
+  <h1>Cadastro de Produtos</h1>
+  <button class="btn-primary" (click)="showModal()">+ Novo Produto</button>
+  <div class="user-area">
+    <span class="user-name">Olá, usuário</span>
+    <i class="fa-solid fa-user"></i>
+  </div>
 </header>
 
 <div class="cards">
-
-  <div class="card stat"><p>Produtos cadastrados</p><strong>12</strong></div>
-  <div class="card stat"><p>Valor em Estoque</p><strong>R$ 0,00</strong></div>
-  <div class="card stat"><p>Abaixo do mínimo</p><strong class="alert">3</strong></div>
-
+  <div class="card stat">
+    <p>Produtos cadastrados</p>
+    <strong>12</strong>
+  </div>
+  <div class="card stat">
+    <p>Valor em Estoque</p>
+    <strong>R$ 0,00</strong>
+  </div>
+  <div class="card stat">
+    <p>Abaixo do mínimo</p>
+    <strong class="alert">3</strong>
+  </div>
 </div>
 
+@if(modalForm()){
+<div class="backdrop">
+  <div class="modal-background">
+    <p><strong>Novo Produto</strong></p>
+    <button (click)="closeModal()" aria-label="Fechar" alt="fechar">
+      <img src="/commom/xmark-solid-full.svg" />
+    </button>
+
+    <form>
+      
+
+      
+    </form>
+
+  </div>
+</div>
+
+}
