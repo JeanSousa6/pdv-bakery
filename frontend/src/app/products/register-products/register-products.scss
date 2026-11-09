@@ -13,7 +13,24 @@
   min-width: 250px;
 }
 
-.btn-primary { padding: 8px 16px; border-radius: 10px; background: var(--primary); color: var(--primary-foreground); font-weight: 600; font-size: .9rem; }
+
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;               // espaço entre botão e "Olá, usuário"
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-left: auto;      
+}
+
 
 .modal-background{
   text-align: center;
@@ -21,7 +38,7 @@
 }
 
 
-.modal-background button{
+.modal-background .btn-close{
   position: absolute;
    top: 12px;
   right: 12px;
@@ -33,11 +50,84 @@
 
 .modal-background p {
   top: 10px;
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   position: relative;
   color: var(--muted-foreground);
 }
 
-.modal-background img{
+.modal-background .btn-close img{
   width: 16px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 24px 20px;
+  overflow-y: auto;          
+}
+
+.form-group {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label{
+    color : var(--muted-foreground);
+  }
+
+}
+
+.input-icon {
+  display: flex;
+  align-items: center;   // ícone centralizado com o input
+  gap: 10px;             // distância entre ícone e input
+  margin-top: 10px;
+
+  img {
+    width: 1.7rem;
+    height: 1.7rem;
+    flex-shrink: 0;      // ícone não encolhe
+  }
+
+  input {
+    flex: 1;             // input ocupa o resto da linha
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--muted-foreground);
+
+    &::placeholder {
+      color: var(--muted-foreground);
+      opacity: .7;
+      font-size: .85rem;
+    }
+  }
+}
+
+.modal-background {
+  height: auto;                       // sobrescreve os 400px fixos do styles.scss
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.form-actions {
+  margin-top: 8px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: .95rem;
+  transition: filter .2s;
+
+  &:hover { filter: brightness(1.08); }
+  &:focus-visible { outline: 3px solid oklch(0.62 0.15 55 / 0.35); outline-offset: 2px; }
 }

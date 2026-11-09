@@ -26,17 +26,88 @@
 <div class="backdrop">
   <div class="modal-background">
     <p><strong>Novo Produto</strong></p>
-    <button (click)="closeModal()" aria-label="Fechar" alt="fechar">
-      <img src="/commom/xmark-solid-full.svg" />
+    <button type="button" class="btn-close" (click)="closeModal()" aria-label="Fechar">
+      <img src="/commom/xmark-solid-full.svg" alt="" />
     </button>
 
-    <form>
-      
+    <form class="form">
+      <div class="form-group">
+        <div class="input-icon">
+          <img
+            src="/commom/product-hunt-brands-solid-full.svg"
+            alt=""
+            aria-hidden="true"
+          />
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Ex.: Nome do Produto"
+            required
+          />
+        </div>
+      </div>
 
-      
+      <div class="input-icon">
+        <img src="/commom/tag-solid-full.svg" alt="" aria-hidden="true" />
+        <input
+          type="text"
+          id="category"
+          name="category"
+          placeholder="Ex.: Categoria"
+          
+        />
+      </div>
+
+      <div class="input-icon">
+        <img src="/commom/barcode-solid-full.svg" alt="" aria-hidden="true" />
+        <input
+          type="text"
+          id="barcode"
+          name="barcode"
+          placeholder="Ex.: Código de Barras"
+          
+        />
+      </div>
+
+      <div class="input-icon">
+        <img src="/commom/box-solid-full.svg" alt="" aria-hidden="true" />
+        <input
+          type="number"
+          id="stock"
+          name="stock"
+          placeholder="Ex.: Quantidade"
+          required
+        />
+      </div>
+
+      <div class="input-icon">
+        <img
+          src="/commom/money-bill-wave-solid-full.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <input
+          type="number"
+          id="price"
+          name="price"
+          placeholder="Ex.: Preço 0,00"
+          required
+          min="0"
+          step="0.01"
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">Registrar Produto</button>
+      </div>
+     
     </form>
+    
+
 
   </div>
+  
 </div>
 
 }
