@@ -7,6 +7,7 @@
   </div>
 </header>
 
+
 <div class="cards">
   <div class="card stat">
     <p>Produtos cadastrados</p>
@@ -27,18 +28,19 @@
   <div class="modal-background">
     <p><strong>Novo Produto</strong></p>
     <button type="button" class="btn-close" (click)="closeModal()" aria-label="Fechar">
-      <img src="/commom/xmark-solid-full.svg" alt="" />
+      <img src="/icons/xmark-solid-full.svg" alt="" />
     </button>
 
-    <form class="form">
+    <form [formGroup]="form" (ngSubmit)="handleSubmit()" class="form">
       <div class="form-group">
         <div class="input-icon">
           <img
-            src="/commom/product-hunt-brands-solid-full.svg"
+            src="/icons/product-hunt-brands-solid-full.svg"
             alt=""
             aria-hidden="true"
           />
           <input
+            formControlName="name"
             type="text"
             id="name"
             name="name"
@@ -49,8 +51,9 @@
       </div>
 
       <div class="input-icon">
-        <img src="/commom/tag-solid-full.svg" alt="" aria-hidden="true" />
+        <img src="/icons/tag-solid-full.svg" alt="" aria-hidden="true" />
         <input
+          formControlName="category"
           type="text"
           id="category"
           name="category"
@@ -60,22 +63,23 @@
       </div>
 
       <div class="input-icon">
-        <img src="/commom/barcode-solid-full.svg" alt="" aria-hidden="true" />
+        <img src="/icons/barcode-solid-full.svg" alt="" aria-hidden="true" />
         <input
+          formControlName="barcode"
           type="text"
           id="barcode"
           name="barcode"
           placeholder="Ex.: Código de Barras"
-          
         />
       </div>
 
       <div class="input-icon">
-        <img src="/commom/box-solid-full.svg" alt="" aria-hidden="true" />
+        <img src="/icons/box-solid-full.svg" alt="" aria-hidden="true" />
         <input
+          formControlName="stockQuantity"
           type="number"
           id="stock"
-          name="stock"
+          name="stockQuantity"
           placeholder="Ex.: Quantidade"
           required
         />
@@ -83,15 +87,16 @@
 
       <div class="input-icon">
         <img
-          src="/commom/money-bill-wave-solid-full.svg"
+          src="/icons/money-bill-wave-solid-full.svg"
           alt=""
           aria-hidden="true"
         />
         <input
+          formControlName="price"
           type="number"
           id="price"
           name="price"
-          placeholder="Ex.: Preço 0,00"
+          placeholder="Ex.: Preço de Venda 0,00"
           required
           min="0"
           step="0.01"

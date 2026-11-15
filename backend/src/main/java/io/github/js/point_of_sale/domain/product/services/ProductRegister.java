@@ -36,8 +36,8 @@ public class ProductRegister {
 
           Product product = productMapper.toEntity(form);
 
-          if(form.category() != null && form.category().getName() != null){
-              String categoryName = form.category().getName().toLowerCase().trim();
+          if(form.category() != null){
+              String categoryName = form.category().toLowerCase().trim();
               Category category = categoryRepository.findByName(categoryName)
                       .orElseGet(() -> {
                           Category newCategory = new Category();

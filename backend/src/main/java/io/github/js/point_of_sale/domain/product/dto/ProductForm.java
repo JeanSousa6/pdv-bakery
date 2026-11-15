@@ -22,15 +22,17 @@ public record ProductForm(
         @PositiveOrZero
         Integer stockQuantity,
         String barcode,
-        Category category,
+        String category,
         Boolean status)
 
         {
 
         public ProductForm {
-                if(name != null)
+                if (name != null)
                         name = name.trim();
-                if(barcode != null)
+                if (barcode != null)
                         barcode = barcode.trim();
+                if (category.isEmpty())
+                        category = null;
         }
 }
