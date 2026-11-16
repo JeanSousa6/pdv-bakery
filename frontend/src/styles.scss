@@ -17,7 +17,6 @@
   --sidebar-foreground: oklch(0.93 0.03 80);
   --sidebar-accent: oklch(0.36 0.06 48);
   --shadow-soft: 0 8px 24px -12px oklch(0.4 0.08 50 / 0.25);
-  --standard-text: 
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
 }
@@ -80,7 +79,7 @@ app-register-products,
       width: 400px;
       height: 450px;
       background-color: #ffffff;
-      border: 2px color var(--muted-foreground);
+      border: 2px solid var(--muted-foreground);
       border-radius: 12px;
       box-shadow: 0px 8px 20px rgba(160, 80, 50, 0.35); 
       font-size: 1.2rem;

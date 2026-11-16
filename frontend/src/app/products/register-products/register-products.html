@@ -7,7 +7,6 @@
   </div>
 </header>
 
-
 <div class="cards">
   <div class="card stat">
     <p>Produtos cadastrados</p>
@@ -27,7 +26,12 @@
 <div class="backdrop">
   <div class="modal-background">
     <p><strong>Novo Produto</strong></p>
-    <button type="button" class="btn-close" (click)="closeModal()" aria-label="Fechar">
+    <button
+      type="button"
+      class="btn-close"
+      (click)="closeModal()"
+      aria-label="Fechar"
+    >
       <img src="/icons/xmark-solid-full.svg" alt="" />
     </button>
 
@@ -58,7 +62,6 @@
           id="category"
           name="category"
           placeholder="Ex.: Categoria"
-          
         />
       </div>
 
@@ -103,16 +106,19 @@
         />
       </div>
 
-      <div class="form-actions">
-        <button type="submit" class="btn-submit">Registrar Produto</button>
+      <div class="form-btns">
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Registrar Produto</button>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn-submit">Limpar</button>
+       
+       
+        </div>
       </div>
-     
     </form>
-    
-
-
   </div>
-  
 </div>
 
 }

@@ -32,7 +32,7 @@ public record ProductForm(
                         name = name.trim();
                 if (barcode != null)
                         barcode = barcode.trim();
-                if (category.isEmpty())
+                if(category != null && category.isBlank())
                         category = null;
         }
 }

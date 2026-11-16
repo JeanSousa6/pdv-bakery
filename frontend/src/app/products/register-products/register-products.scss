@@ -114,6 +114,16 @@
   overflow-y: auto;
 }
 
+
+.form-btns{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+
+
+
 .form-actions {
   margin-top: 8px;
 }
@@ -131,3 +141,6 @@
   &:hover { filter: brightness(1.08); }
   &:focus-visible { outline: 3px solid oklch(0.62 0.15 55 / 0.35); outline-offset: 2px; }
 }
+
+
+

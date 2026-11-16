@@ -20,7 +20,10 @@ public class ProductValidator {
     public ValidationResult toValidate(ProductForm form){
         var result = ValidationResult.newResult();
 
-        if(productRepository.findByName(form.name()).isPresent() || productRepository.existsByBarcode(form.barcode())){
+        boolean nameExists = productRepository.findByName(form.name()).isPresent();
+        boolean barcodeExists = form.barcode() != null && productRepository.existsByBarcode(form.barcode());
+
+        if(nameExists || barcodeExists){
             result.add(new InvalidData( "Name or Barcode is already exists"));
         }
 
